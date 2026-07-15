@@ -1,4 +1,4 @@
-﻿// HydroClimX Actual and Planned Events Database 
+// HydroClimX Actual and Planned Events Database 
 const eventsData = [
     {
         id: 1,
@@ -78,6 +78,26 @@ const eventsData = [
         image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=80",
         detailsLink: "#",
         registerLink: "#"
+    },
+    {
+        id: 7,
+        title: "European Geosciences Union (EGU) General Assembly",
+        category: "symposium",
+        year: "2026",
+        date: "Apr 19–24, 2026",
+        day: "19",
+        month: "APR",
+        location: "Vienna, Austria & Online",
+        desc: "The premier annual event for geosciences, bringing together scientists from all over the world covering all disciplines of Earth, planetary, and space sciences.",
+        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80",
+        detailsLink: "#",
+        registerLink: "#",
+        isRecurring: true,
+        subEvents: [
+            { year: "2026", date: "Apr 19-24, 2026", location: "Vienna, Austria", detailsLink: "#" },
+            { year: "2025", date: "Apr 27-May 2, 2025", location: "Vienna, Austria", detailsLink: "#" },
+            { year: "2024", date: "Apr 14-19, 2024", location: "Vienna, Austria", detailsLink: "#" }
+        ]
     }
 ];
 
@@ -95,100 +115,8 @@ let activeYear = "all";
 
 // Initial Load
 document.addEventListener("DOMContentLoaded", () => {
+    // Sort events in reverse chronological order (Newest to Oldest)
+    eventsData.sort((a, b) => Number(b.year) - Number(a.year));
+    
     renderEvents(eventsData);
-    setupTagFilterListeners();
-    setupSearchAndSelectListeners();
-});
-
-// Render function
-function renderEvents(events) {
-    eventsGrid.innerHTML = "";
-
-    if (events.length === 0) {
-        noResults.style.display = "block";
-        return;
-    }
-
-    noResults.style.display = "none";
-
-    events.forEach(event => {
-        // Create the Register button HTML ONLY if event.registerLink exists
-        const registerButtonHTML = event.registerLink
-            ? `<a href="${event.registerLink}" class="btn btn-secondary">Register</a>`
-            : '';
-
-        const cardHTML = `
-            <div class="event-card" data-category="${event.category}">
-                <div class="card-media" style="background-image: url('${event.image}')">
-                    <span class="card-badge">${event.category}</span>
-                    <div class="calendar-badge">
-                        <span class="month">${event.month}</span>
-                        <span class="day">${event.day}</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <h3>${event.title}</h3>
-                    <ul class="card-meta-list">
-                        <li><i class="fa-solid fa-calendar"></i> ${event.date}</li>
-                        <li><i class="fa-solid fa-location-dot"></i> ${event.location}</li>
-                    </ul>
-                    <p class="card-description">${event.desc}</p>
-                    <div class="card-actions">
-                        <a href="${event.detailsLink}" class="btn btn-secondary">Read More</a>
-                        ${registerButtonHTML}
-                    </div>
-                </div>
-            </div>
-        `;
-        eventsGrid.insertAdjacentHTML("beforeend", cardHTML);
-    });
-}
-
-// Set up Tag Buttons Event Listeners (Concept 1 style)
-function setupTagFilterListeners() {
-    tagFilters.addEventListener("click", (e) => {
-        if (e.target.classList.contains("tag-btn")) {
-            // Remove active from previous
-            document.querySelectorAll(".tag-btn").forEach(btn => btn.classList.remove("active"));
-
-            // Add active state to selected button
-            e.target.classList.add("active");
-            activeTag = e.target.dataset.filter;
-
-            applyAllFilters();
-        }
-    });
-}
-
-// Set up inputs (Search, drop down filter)
-function setupSearchAndSelectListeners() {
-    eventSearch.addEventListener("input", (e) => {
-        activeSearchQuery = e.target.value.toLowerCase();
-        applyAllFilters();
-    });
-
-    yearFilter.addEventListener("change", (e) => {
-        activeYear = e.target.value;
-        applyAllFilters();
-    });
-}
-
-// Combine logic for Tags + Search Input + Dropdown
-function applyAllFilters() {
-    const filtered = eventsData.filter(event => {
-        const matchesTag = (activeTag === "all" || event.category === activeTag);
-        const matchesYear = (activeYear === "all" || event.year === activeYear);
-        const matchesSearch = (
-            event.title.toLowerCase().includes(activeSearchQuery) ||
-            event.desc.toLowerCase().includes(activeSearchQuery) ||
-            event.location.toLowerCase().includes(activeSearchQuery)
-        );
-
-        return matchesTag && matchesYear && matchesSearch;
-    });
-
-    // Sort the filtered results in reverse chronological order before rendering
-    filtered.sort((a, b) => Number(b.year) - Number(a.year));
-
-    renderEvents(filtered);
-}
+    setup
