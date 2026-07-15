@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroClimX | Lab Events Redesign</title>
+    <!-- Google Font & FontAwesome Icons for modern styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Redesigned Events Header -->
+    <header class="events-header">
+        <div class="container">
+            <span class="sub-title">Roorkee School of Geosciences</span>
+            <h1>Knowledge Sharing & Capacity Building</h1>
+            <p>Explore our workshops, winter schools, symposiums, and webinars focused on climate extremes, hydrology, and remote sensing applications.</p>
+        </div>
+    </header>
+
+    <!-- Interactive Dashboard Controller -->
+    <section class="dashboard-controls">
+        <div class="container">
+            <!-- Search & Year Filter Row (Utsav Portal style) -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="eventSearch" placeholder="Search events by title, theme, or location...">
+                </div>
+                <div class="select-box">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <select id="yearFilter">
+                        <option value="all">All Years</option>
+                        <option value="2027">2027</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Tag Filters (Concept 1 style) -->
+            <div class="tag-filters-container">
+                <span class="filter-label">Filter by:</span>
+                <div class="tag-filters" id="tagFilters">
+                    <button class="tag-btn active" data-filter="all">All Events</button>
+                    <button class="tag-btn" data-filter="workshop">Workshops</button>
+                    <button class="tag-btn" data-filter="symposium">Symposiums</button>
+                    <button class="tag-btn" data-filter="school">Summer/Winter Schools</button>
+                    <button class="tag-btn" data-filter="webinar">Webinars</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Grid Section -->
+    <main class="events-section">
+        <div class="container">
+            <div class="events-grid" id="eventsGrid">
+                <!-- Cards will be dynamically rendered via script.js -->
+            </div>
+
+            <!-- Fallback state if no search match -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fa-regular fa-calendar-times"></i>
+                <h3>No events match your criteria</h3>
+                <p>Try altering your search text or selected filters.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
