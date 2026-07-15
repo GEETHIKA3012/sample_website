@@ -187,5 +187,8 @@ function applyAllFilters() {
         return matchesTag && matchesYear && matchesSearch;
     });
 
+    // Sort the filtered results in reverse chronological order before rendering
+    filtered.sort((a, b) => Number(b.year) - Number(a.year));
+
     renderEvents(filtered);
 }
