@@ -132,7 +132,7 @@ body {
         appearance: none;
     }
 
-/* --- CONCEPT 1 STYLE TAG FILTERS --- */
+/* --- STYLE TAG FILTERS --- */
 .tag-filters-container {
     display: flex;
     align-items: center;
@@ -176,7 +176,7 @@ body {
         border-color: var(--accent-blue);
     }
 
-/* --- HYBRID CARDS GRID --- */
+/* --- CARDS GRID --- */
 .events-section {
     padding: 50px 0;
 }
@@ -187,7 +187,7 @@ body {
     gap: 30px;
 }
 
-/* --- THE REDESIGNED HYBRID CARD --- */
+/* --- THE REDESIGNED CARD --- */
 .event-card {
     background: #ffffff;
     border-radius: 12px;
@@ -224,45 +224,67 @@ body {
     letter-spacing: 0.5px;
     text-transform: uppercase;
     border-left: 3px solid var(--accent-teal);
+    z-index: 2;
 }
 
-/* Dynamic Floating Calendar Badge (UTSAV Portal Element) */
+/* --- PREMIUM TEAR-OFF CALENDAR BADGE --- */
 .calendar-badge {
     position: absolute;
-    bottom: -20px;
+    bottom: -25px;
     right: 20px;
-    background: #ffffff;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    width: 65px;
-    height: 65px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+    width: 70px;
+    text-align: center;
+    z-index: 5;
 }
 
-    .calendar-badge .month {
-        background: var(--accent-teal);
+    /* Colored Header Strip */
+    .calendar-badge .badge-header {
+        background-color: #00addc; /* Vibrant image accent cyan */
         color: #ffffff;
         width: 100%;
-        text-align: center;
-        font-size: 0.7rem;
-        font-weight: 700;
-        padding: 2px 0;
-        border-top-left-radius: 7px;
-        border-top-right-radius: 7px;
+        padding: 4px 0;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
-    .calendar-badge .day {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--primary-dark);
+    /* Central Numeric Segment */
+    .calendar-badge .badge-body {
+        padding: 6px 4px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
     }
 
+        .calendar-badge .badge-body .day {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f2537; /* Clean, deep text tracking */
+            line-height: 1.1;
+        }
+
+        .calendar-badge .badge-body .year {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-top: 2px;
+            letter-spacing: 0.2px;
+        }
+
+/* --- CARD INTERIOR --- */
 .card-content {
-    padding: 30px 20px 20px;
+    padding: 35px 20px 20px; /* Enhanced top padding safely clears floating badge */
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -304,6 +326,40 @@ body {
     overflow: hidden;
 }
 
+/* --- MULTI-EDITION RECURRING PANEL --- */
+.card-sub-events {
+    margin: 5px 0 20px;
+    padding: 8px 12px;
+    background-color: #f8fafc;
+    border-left: 3px solid var(--accent-teal);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+}
+
+.sub-events-title {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-right: 6px;
+}
+
+.sub-events-links {
+    color: var(--text-muted);
+}
+
+    .sub-events-links a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0 2px;
+        transition: color 0.2s ease;
+    }
+
+        .sub-events-links a:hover {
+            color: var(--accent-teal);
+            text-decoration: underline;
+        }
+
+/* --- ACTIONS BUTTON CONTAINER --- */
 .card-actions {
     margin-top: auto;
     display: flex;

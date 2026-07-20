@@ -1,17 +1,23 @@
-// HydroClimX Actual and Planned Events Database 
+﻿// HydroClimX Actual and Planned Events Database 
 const eventsData = [
     {
         id: 1,
-        title: "Natural-Hazard Workshop on Indian Himalayas 2023",
+        title: "Natural-Hazard Workshop on Indian Himalayas",
         category: "symposium",
         year: "2023",
         date: "Oct 18, 2023",
         day: "18",
         month: "OCT",
         location: "IIT Roorkee, India",
-        desc: "Exploring the Himalayan Frontiers: Geomorphological and Hydrological aspects. Organized in collaboration with University of Potsdam, Germany.",
+        desc: "Exploring the Himalayan Frontiers: Geomorphological and Hydrological aspects. Organized in collaboration with University of Potsdam, Germany. (Note: This workshop series has concluded).",
         image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80",
-        detailsLink: "#"
+        detailsLink: "#",
+        isRecurring: true,
+        subEvents: [
+            { year: "2023", date: "Oct 18, 2023", location: "IIT Roorkee, India", detailsLink: "#" },
+            { year: "2021", date: "Sep 05, 2021", location: "Online / Potsdam", detailsLink: "#" },
+            { year: "2019", date: "Mar 12-14, 2019", location: "IIT Roorkee, India", detailsLink: "#" }
+        ]
     },
     {
         id: 2,
@@ -90,8 +96,7 @@ const eventsData = [
         location: "Vienna, Austria & Online",
         desc: "The premier annual event for geosciences, bringing together scientists from all over the world covering all disciplines of Earth, planetary, and space sciences.",
         image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80",
-        detailsLink: "#",
-        registerLink: "#",
+        detailsLink: "egu-details.html",
         isRecurring: true,
         subEvents: [
             { year: "2026", date: "Apr 19-24, 2026", location: "Vienna, Austria", detailsLink: "#" },
@@ -117,6 +122,121 @@ let activeYear = "all";
 document.addEventListener("DOMContentLoaded", () => {
     // Sort events in reverse chronological order (Newest to Oldest)
     eventsData.sort((a, b) => Number(b.year) - Number(a.year));
-    
+
     renderEvents(eventsData);
-    setup
+    setupTagFilterListeners();
+    setupSearchAndSelectListeners();
+});
+
+// Render function
+function renderEvents(events) {
+    eventsGrid.innerHTML = "";
+
+    if (events.length === 0) {
+        noResults.style.display = "block";
+        return;
+    }
+
+    noResults.style.display = "none";
+
+    // Get current year dynamically (e.g., 2026)
+    const currentYear = new Date().getFullYear();
+
+    events.forEach(event => {
+        // Only allow registration if event is in the current year or future
+        const isUpcoming = Number(event.year) >= currentYear;
+        const registerButtonHTML = (event.registerLink && isUpcoming)
+            ? `<a href="${event.registerLink}" class="btn btn-secondary">Register</a>`
+            : '';
+
+        // Render sub-events index links if this is a recurring flagship event
+        let subEventsHTML = '';
+        if (event.isRecurring && event.subEvents) {
+            subEventsHTML = `
+                <div class="card-sub-events">
+                    <span class="sub-events-title">Other Editions:</span>
+                    <span class="sub-events-links">
+                        ${event.subEvents.map(sub => `
+                            <a href="${sub.detailsLink}" title="${sub.location} (${sub.date})">${sub.year}</a>
+                        `).join(' | ')}
+                    </span>
+                </div>
+            `;
+        }
+
+        // Card layout with polished calendar-badge classes
+        const cardHTML = `
+            <div class="event-card" data-category="${event.category}">
+                <div class="card-media" style="background-image: url('${event.image}')">
+                    <span class="card-badge">${event.category}</span>
+                    <div class="calendar-badge">
+                        <div class="badge-header">${event.month}</div>
+                        <div class="badge-body">
+                            <span class="day">${event.day}</span>
+                            <span class="year">${event.year}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>${event.title}</h3>
+                    <ul class="card-meta-list">
+                        <li><i class="fa-solid fa-calendar"></i> ${event.date}</li>
+                        <li><i class="fa-solid fa-location-dot"></i> ${event.location}</li>
+                    </ul>
+                    <p class="card-description">${event.desc}</p>
+                    
+                    ${subEventsHTML}
+                    
+                    <div class="card-actions">
+                        <a href="${event.detailsLink}" class="btn btn-secondary">Read More</a>
+                        ${registerButtonHTML}
+                    </div>
+                </div>
+            </div>
+        `;
+        eventsGrid.insertAdjacentHTML("beforeend", cardHTML);
+    });
+}
+
+// Set up Tag Buttons Event Listeners
+function setupTagFilterListeners() {
+    tagFilters.addEventListener("click", (e) => {
+        if (e.target.classList.contains("tag-btn")) {
+            document.querySelectorAll(".tag-btn").forEach(btn => btn.classList.remove("active"));
+            e.target.classList.add("active");
+            activeTag = e.target.dataset.filter;
+            applyAllFilters();
+        }
+    });
+}
+
+// Set up inputs (Search, drop down filter)
+function setupSearchAndSelectListeners() {
+    eventSearch.addEventListener("input", (e) => {
+        activeSearchQuery = e.target.value.toLowerCase();
+        applyAllFilters();
+    });
+
+    yearFilter.addEventListener("change", (e) => {
+        activeYear = e.target.value;
+        applyAllFilters();
+    });
+}
+
+// Combine logic for Tags + Search Input + Dropdown
+function applyAllFilters() {
+    const filtered = eventsData.filter(event => {
+        const matchesTag = (activeTag === "all" || event.category === activeTag);
+        const matchesYear = (activeYear === "all" || event.year === activeYear);
+        const matchesSearch = (
+            event.title.toLowerCase().includes(activeSearchQuery) ||
+            event.desc.toLowerCase().includes(activeSearchQuery) ||
+            event.location.toLowerCase().includes(activeSearchQuery)
+        );
+
+        return matchesTag && matchesYear && matchesSearch;
+    });
+
+    filtered.sort((a, b) => Number(b.year) - Number(a.year));
+    renderEvents(filtered);
+}
